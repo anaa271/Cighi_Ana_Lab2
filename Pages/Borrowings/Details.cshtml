@@ -1,0 +1,40 @@
+﻿@page
+@model Cighi_Ana_Lab2.Pages.Borrowings.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Borrowing</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Member
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Borrowing.Member.FullName
+        </dd>
+
+        <dt class="col-sm-2">
+            Book
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Borrowing.Book.Title - @Model.Borrowing.Book.Author.LastName @Model.Borrowing.Book.Author.FirstName
+        </dd>
+
+        <dt class="col-sm-2">
+            Return Date
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Borrowing.ReturnedDate)
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.Borrowing.Id">Edit</a> |
+    <a asp-page="./Index">Back to List</a>
+</div>

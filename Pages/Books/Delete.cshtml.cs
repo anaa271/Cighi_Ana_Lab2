@@ -7,9 +7,11 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Cighi_Ana_Lab2.Data;
 using Cighi_Ana_Lab2.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Cighi_Ana_Lab2.Pages.Books
 {
+    [Authorize(Roles = "Admin")]
     public class DeleteModel : PageModel
     {
         private readonly Cighi_Ana_Lab2.Data.Cighi_Ana_Lab2Context _context;
